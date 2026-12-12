@@ -24,6 +24,30 @@
           "value": "使Vega 图中心较小时的稀疏半集成为可独立核验的 Lean 命题。"
         }
       },
+      "review": {
+        "boundary_cases": "The half size uses integer division, including odd orders and the smallest allowed base index.",
+        "correspondence": {
+          "conclusion": "With minimum degree greater than $n/3$, the combined center size suffices when it is at most $n/15$ and $r_0$ remains, or at most $n/18$ and $r_0$ is deleted.",
+          "correspondence": "The Lean graph uses a finite vertex type and counts distinct edges in the induced graph. Base vertices and their deleted cases are represented directly.",
+          "definitions": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. A Vega graph has index at least two and may omit the indicated apex, the first red border vertex, both, or neither. In a blow-up every retained part is nonempty.",
+          "hypotheses": "The displayed assumptions are quantified before the claimed bound, incidence invariant or existence statement.",
+          "reviewer": "site-review-L34btkKjFAPTld0E_13Jewbpmc-dtvt25pzkXijBS9Y",
+          "scope": "This combines the alternative border-completion methods with different thresholds for the deletion variants.",
+          "source_statement": "Read the quoted clause in Section 4, page 8, Corollary 4.6 of the fixed edition."
+        },
+        "dependencies": "Mathlib finite simple graphs, finsets, finite cardinality, and rational arithmetic.",
+        "domains": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. A Vega graph has index at least two and may omit the indicated apex, the first red border vertex, both, or neither. In a blow-up every retained part is nonempty.",
+        "evidence": {
+          "audit_sha256": "ac7a1576b73d8bb415dffd252e529358f3ae56e2049e937f937ce5517e86101e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e6493313b9fc90067703a1fa6dfeabe1ee74de04fd10ceae7836a0a416af996a"
+        },
+        "nonvacuity": "In the order-thirty-two blow-up retaining the first red border vertex and only one center, the center has two vertices and the minimum degree is eleven.",
+        "preparer": "site-publication-05345715023001c6f1c4262abc41f120f9e93735",
+        "reviewer": "site-review-L34btkKjFAPTld0E_13Jewbpmc-dtvt25pzkXijBS9Y",
+        "source_sha256": "8caf51eed5672cff109ce4a8b1b93c501ff666d0382d10306c14b52fdbf15214",
+        "target_digest": "d370c261e95bae80a85c53ec57e0f313f31c187d0c199c383fb53108b1d1f453"
+      },
       "source": {
         "authors": [
           "César Bispo",
@@ -36,7 +60,7 @@
         "revision": "05345715023001c6f1c4262abc41f120f9e93735",
         "sha256": "8caf51eed5672cff109ce4a8b1b93c501ff666d0382d10306c14b52fdbf15214"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d370c261e95bae80a85c53ec57e0f313f31c187d0c199c383fb53108b1d1f453"
     }
   }

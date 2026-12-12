@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inequalities include equality at the threshold. Either deletion choice for y is allowed.",
+      "clause": "source-claim",
+      "conclusion": "The two possible threshold assumptions jointly imply that there is a sparse half.",
+      "definitions": "The center size is a sum of two disjoint class cardinalities. A deleted center contributes zero.",
+      "dependencies": "The proof chooses Proposition four point five for uniformly small borders and otherwise completes a largest border with Proposition four point four.",
+      "hypotheses": "The minimum degree is strictly above one third. The center threshold is one fifteenth or one eighteenth according to the retained border label.",
+      "nonvacuity": "One remaining center class can have positive order and still fit either threshold.",
+      "quantifiers": "All indices and both deletion flags are admitted, with the flag for red zero selecting the threshold.",
+      "scope_and_credit": "The two branches correspond exactly to the four variants covered by Corollary four point six.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e6493313b9fc90067703a1fa6dfeabe1ee74de04fd10ceae7836a0a416af996a",
+  "repository": "lean4human/L4H-20261212-210252-2F69-VegaSparseHalvesWithSmallCenters",
+  "reviewer_operation": "site-review-L34btkKjFAPTld0E_13Jewbpmc-dtvt25pzkXijBS9Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed edition location, frozen manuscript and exact Lean target were independently compared. Both byte digests and the actual clause strings match. The two possible threshold assumptions jointly imply that there is a sparse half. The two branches correspond exactly to the four variants covered by Corollary four point six. The source location is Section 4, page 8, Corollary 4.6. The minimum degree is strictly above one third. The center threshold is one fifteenth or one eighteenth according to the retained border label.",
+  "source_digest": "8caf51eed5672cff109ce4a8b1b93c501ff666d0382d10306c14b52fdbf15214",
+  "target_id": "proposition"
+}

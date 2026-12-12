@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "either of the following holds",
+      "id": "source-claim",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)) (i : ℕ), 2 ≤ i →\n    ∀ (dY dR : Bool) (f : Fin n → VegaVertex i), VegaBlowup G dY dR f →\n      OneThirdMinimumDegree G →\n      ((dR = false ∧ 15 * (VegaClassSize f .apexX + VegaClassSize f .apexY) ≤ n) ∨\n        (dR = true ∧ 18 * (VegaClassSize f .apexX + VegaClassSize f .apexY) ≤ n)) →\n      HasSparseHalf G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-05345715023001c6f1c4262abc41f120f9e93735",
+  "reading": {
+    "en": {
+      "contribution": "This combines the alternative border-completion methods with different thresholds for the deletion variants.",
+      "credit": "César Bispo, Walner Mendonça and Guilherme Oliveira Mota, Sparse halves above one third, December 2026 preprint.",
+      "motivation": "This combines the alternative border-completion methods with different thresholds for the deletion variants.",
+      "statement": "With minimum degree greater than $n/3$, the combined center size suffices when it is at most $n/15$ and $r_0$ remains, or at most $n/18$ and $r_0$ is deleted.",
+      "title": "Sparse halves when the Vega centers are small"
+    },
+    "zh": {
+      "contribution": "形式化Vega 图中心较小时的稀疏半集的完整陈述。",
+      "credit": "来源为所列固定版本。",
+      "motivation": "核验Vega 图中心较小时的稀疏半集。",
+      "statement": "若最小度大于 $n/3$，且保留 $r_0$ 时中心类总大小至多为 $n/15$，或删除 $r_0$ 时中心类总大小至多为 $n/18$，则有稀疏半集。",
+      "title": "Vega 图中心较小时的稀疏半集"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-210252-2F69-VegaSparseHalvesWithSmallCenters",
+  "review_scope": {
+    "boundary_cases": "The half size uses integer division, including odd orders and the smallest allowed base index.",
+    "correspondence": {
+      "conclusion": "With minimum degree greater than $n/3$, the combined center size suffices when it is at most $n/15$ and $r_0$ remains, or at most $n/18$ and $r_0$ is deleted.",
+      "correspondence": "The Lean graph uses a finite vertex type and counts distinct edges in the induced graph. Base vertices and their deleted cases are represented directly.",
+      "definitions": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. A Vega graph has index at least two and may omit the indicated apex, the first red border vertex, both, or neither. In a blow-up every retained part is nonempty.",
+      "hypotheses": "The displayed assumptions are quantified before the claimed bound, incidence invariant or existence statement.",
+      "reviewer": "site-review-L34btkKjFAPTld0E_13Jewbpmc-dtvt25pzkXijBS9Y",
+      "scope": "This combines the alternative border-completion methods with different thresholds for the deletion variants.",
+      "source_statement": "Read the quoted clause in Section 4, page 8, Corollary 4.6 of the fixed edition."
+    },
+    "dependencies": "Mathlib finite simple graphs, finsets, finite cardinality, and rational arithmetic.",
+    "domains": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. A Vega graph has index at least two and may omit the indicated apex, the first red border vertex, both, or neither. In a blow-up every retained part is nonempty.",
+    "nonvacuity": "In the order-thirty-two blow-up retaining the first red border vertex and only one center, the center has two vertices and the minimum degree is eleven.",
+    "preparer": "site-publication-05345715023001c6f1c4262abc41f120f9e93735",
+    "reviewer": "site-review-L34btkKjFAPTld0E_13Jewbpmc-dtvt25pzkXijBS9Y",
+    "source_sha256": "8caf51eed5672cff109ce4a8b1b93c501ff666d0382d10306c14b52fdbf15214",
+    "target_digest": "d370c261e95bae80a85c53ec57e0f313f31c187d0c199c383fb53108b1d1f453"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "César Bispo",
+      "Walner Mendonça",
+      "Guilherme Oliveira Mota"
+    ],
+    "locator": "Section 4, page 8, Corollary 4.6",
+    "path": "README.md",
+    "prior_credit": "César Bispo Walner Mendonça Guilherme Oliveira Mota give the stated result or question.",
+    "revision": "05345715023001c6f1c4262abc41f120f9e93735",
+    "sha256": "8caf51eed5672cff109ce4a8b1b93c501ff666d0382d10306c14b52fdbf15214"
+  },
+  "source_digest": "8caf51eed5672cff109ce4a8b1b93c501ff666d0382d10306c14b52fdbf15214",
+  "sources": {
+    "README.md": {
+      "sha256": "8caf51eed5672cff109ce4a8b1b93c501ff666d0382d10306c14b52fdbf15214"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ninductive VegaColor where\n  | red | blue | green\n  deriving DecidableEq\n\ninductive VegaVertex (i : ℕ) where\n  | red : Fin i → VegaVertex i\n  | blue : Fin i → VegaVertex i\n  | green : Fin (i - 1) → VegaVertex i\n  | cycleX : VegaColor → VegaVertex i\n  | cycleY : VegaColor → VegaVertex i\n  | apexX | apexY\n  deriving DecidableEq\n\ndef VegaForward {i : ℕ} : VegaVertex i → VegaVertex i → Prop\n  | .red j, .blue k => j.val ≤ k.val\n  | .blue k, .green l => k.val ≤ l.val\n  | .green l, .red j => l.val < j.val\n  | .red _, .cycleX c | .red _, .cycleY c => c = .red\n  | .blue _, .cycleX c | .blue _, .cycleY c => c = .blue\n  | .green _, .cycleX c | .green _, .cycleY c => c = .green\n  | .cycleX c, .cycleY d => c ≠ d\n  | .apexX, .cycleX _ | .apexY, .cycleY _ | .apexX, .apexY => True\n  | _, _ => False\n\ndef VegaAllowed {i : ℕ} (deleteY deleteRedZero : Bool) : VegaVertex i → Prop\n  | .apexY => deleteY = false\n  | .red j => deleteRedZero = false ∨ j.val ≠ 0\n  | _ => True\n\ndef VegaAdj {i : ℕ} (deleteY deleteRedZero : Bool) (u v : VegaVertex i) : Prop :=\n  VegaAllowed deleteY deleteRedZero u ∧ VegaAllowed deleteY deleteRedZero v ∧\n    (VegaForward u v ∨ VegaForward v u)\n\ndef HasSparseHalf {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ S : Finset (Fin n), S.card = n / 2 ∧\n    50 * (G.induce (↑S : Set (Fin n))).edgeSet.ncard ≤ n ^ 2\n\ndef VegaBlowup {n i : ℕ} (G : SimpleGraph (Fin n))\n    (deleteY deleteRedZero : Bool) (f : Fin n → VegaVertex i) : Prop :=\n  (∀ u, VegaAllowed deleteY deleteRedZero (f u)) ∧\n  (∀ v, VegaAllowed deleteY deleteRedZero v → ∃ u, f u = v) ∧\n  ∀ u v, G.Adj u v ↔ VegaAdj deleteY deleteRedZero (f u) (f v)\n\ndef OneThirdMinimumDegree {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ u, n < 3 * (G.neighborSet u).ncard\n\nnoncomputable def VegaClassSize {n i : ℕ} (f : Fin n → VegaVertex i) (v : VegaVertex i) : ℕ :=\n  {u | f u = v}.ncard\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (i : ℕ), 2 ≤ i →\n    ∀ (dY dR : Bool) (f : Fin n → VegaVertex i), VegaBlowup G dY dR f →\n      OneThirdMinimumDegree G →\n      ((dR = false ∧ 15 * (VegaClassSize f .apexX + VegaClassSize f .apexY) ≤ n) ∨\n        (dR = true ∧ 18 * (VegaClassSize f .apexX + VegaClassSize f .apexY) ≤ n)) →\n      HasSparseHalf G\n",
+    "state": "preparing",
+    "target_digest": "d370c261e95bae80a85c53ec57e0f313f31c187d0c199c383fb53108b1d1f453"
+  },
+  "target_id": "proposition"
+}
